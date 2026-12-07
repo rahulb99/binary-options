@@ -22,6 +22,7 @@ nav:
       - 6. Binaries in Black-Scholes: learn/06-black-scholes-binary.md
       - 7. Greeks: learn/07-greeks.md
       - 8. Kelly growth and scores: learn/08-kelly-and-scores.md
+      - 9. Order books and microstructure: learn/09-microstructure.md
   - Key papers (explained simply): papers.md
   - Markets:
       - Mechanics, data, paper trading: markets/mechanics.md

@@ -22,7 +22,7 @@ Hands-on time is about 12 hours. Data collection runs on its own for 2-4 calenda
 - [ ] 2. Rules sheet: settlement source, start-price rule, tie rule, fees, trading hours
 - [ ] 3. `build_samples` runs on 1-minute gold history
 - [ ] 4. Calibration table written up in the journal
-- [ ] 5. Recorder saves bid, ask, depth per minute
+- [ ] 5. Recorder saves book levels and trades with aggressor side, per the [lesson 9 spec](learn/09-microstructure.md#recording-spec-updated)
 - [ ] 6. Scanner flags gaps net of spread and fees
 - [ ] 7. 500+ paper windows logged under the [protocol](journal/paper-trading.md)
 - [ ] 8. Go / no-go decided

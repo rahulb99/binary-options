@@ -16,10 +16,15 @@ The most cited and most relevant research behind short-horizon binary markets. E
 | Paper | Year | Crossref citations | One-line takeaway |
 |---|---|---|---|
 | Black & Scholes | 1973 | 20,422 | Fair price of an option, binaries included |
+| Kyle | 1985 | 7,529 | How much each trade moves the price |
 | Gneiting & Raftery | 2007 | 5,180 | Score forecasts so that honesty pays |
+| Glosten & Milgrom | 1985 | 4,776 | Spreads exist because some traders know more |
 | Breeden & Litzenberger | 1978 | 1,812 | Option prices at many strikes reveal the market's probabilities |
+| Roll | 1984 | 1,415 | Estimate the spread from trade prices alone |
 | Kelly | 1956 | 1,189 | How much to bet when you have an edge |
 | Wolfers & Zitzewitz | 2004 | 849 | Prediction-market prices are good forecasts |
+| Budish, Cramton & Shim | 2015 | 727 | Continuous order books reward speed; stale quotes get sniped |
+| Avellaneda & Stoikov | 2008 | 419 | How a market maker should set its quotes |
 | Thaler & Ziemba | 1988 | 392 | Long shots are overpriced at the racetrack |
 | Hanson | 2003 | 317 | A robot market maker for prediction markets |
 | Snowberg & Wolfers | 2010 | 264 | Long shots are overpriced because people misjudge small chances |
@@ -27,6 +32,7 @@ The most cited and most relevant research behind short-horizon binary markets. E
 | Manski | 2006 | 203 | Price is only a rough guide to what traders believe |
 | Wolfers & Zitzewitz | 2006 | 140 (NBER) | ...but in practice it is usually close |
 | Page & Clemen | 2013 | 55 | Prices are well calibrated when expiry is near |
+| Stoikov | 2018 | 45 | A better "fair price" than the mid: the micro-price |
 | Rothschild & Sethi | 2016 | 25 | Who actually trades in a prediction market |
 | Brier | 1950 | 13 (undercounted) | The Brier score |
 | Bürgi, Deng & Whelan | 2025-26 | new working paper | Kalshi: accurate prices, longshot bias, makers beat takers |
@@ -155,6 +161,54 @@ The most cited and most relevant research behind short-horizon binary markets. E
 **Like I'm 5:** They looked at every single trade in a big election market (Intrade, 2012) and sorted traders into types. Some bought and sold between two betting sites to pocket price differences. Most people who bet on a side kept betting that same side, again and again.
 
 **What it means here:** The people on the other side of your trade are not a faceless "market". Some are arbitrage bots; many are one-way believers. Know which you are likely trading against at each moment.
+
+---
+
+## Order books and microstructure
+
+The maths for this section is in [lesson 9](learn/09-microstructure.md).
+
+### Glosten & Milgrom (1985), *Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders*
+[Journal of Financial Economics](https://doi.org/10.1016/0304-405X(85)90044-3) · 4,776 citations
+
+**Like I'm 5:** A shopkeeper buys and sells marbles that are secretly worth either $0 or $1. Some customers have peeked inside the box; most haven't. The shopkeeper loses money to the peekers, so they sell a bit above their best guess and buy a bit below it. The more peekers there are, the bigger that gap (the spread).
+
+**What it means here:** The model's asset is worth $0 or $1, exactly a binary. A wide spread is a warning that informed traders are around. Measured in cents, the spread naturally narrows for prices near 0 or 1.
+
+### Kyle (1985), *Continuous Auctions and Insider Trading*
+[Econometrica](https://doi.org/10.2307/1913210) · 7,529 citations
+
+**Like I'm 5:** Someone who knows a secret wants to buy lots without anyone noticing. If they buy too fast, the price jumps and their secret is out. So they buy slowly, hiding among normal shoppers. Each purchase still nudges the price a little. That nudge per purchase is called "lambda".
+
+**What it means here:** Your own orders move the price, so big orders cost more per contract. Estimate lambda from your recorded data before sizing up.
+
+### Roll (1984), *A Simple Implicit Measure of the Effective Bid-Ask Spread in an Efficient Market*
+[Journal of Finance](https://doi.org/10.1111/j.1540-6261.1984.tb03897.x) · 1,415 citations
+
+**Like I'm 5:** If you only see the prices people paid, not the shop's buy and sell signs, you can still guess the gap between them. Prices bounce: up when someone buys, down when someone sells. The bigger the bounce, the bigger the gap.
+
+**What it means here:** Most prediction-market history is trades only. Roll's formula gives a rough spread estimate from it.
+
+### Avellaneda & Stoikov (2008), *High-Frequency Trading in a Limit Order Book*
+[Quantitative Finance](https://doi.org/10.1080/14697680701381228) · 419 citations
+
+**Like I'm 5:** A shopkeeper who has bought too many marbles should lower their prices a bit so they sell some back, and one who has sold too many should raise them. This paper works out exactly how much, depending on how jumpy prices are and how much time is left.
+
+**What it means here:** If you post quotes as a maker, shift them against your inventory so you don't pile up one side just before expiry.
+
+### Budish, Cramton & Shim (2015), *The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design*
+[Quarterly Journal of Economics](https://doi.org/10.1093/qje/qjv027) · 727 citations
+
+**Like I'm 5:** When news arrives, the shopkeeper needs a moment to change the price tags, but the fastest customers rush in and grab the old prices first. The authors say this race never ends in a market that trades every instant. Their fix: collect orders for a short moment, then trade them all at once.
+
+**What it means here:** In the final minutes of a 15-minute window, fair value moves cents per second. Stale quotes are sniped, and taker fees on Polymarket's 15-minute markets were reported as a response to this.
+
+### Stoikov (2018), *The Micro-Price: A High-Frequency Estimator of Future Prices*
+[Quantitative Finance](https://doi.org/10.1080/14697688.2018.1489139) · 45 citations
+
+**Like I'm 5:** If there's a long line of people waiting to buy and only a few things for sale, the price is probably about to go up. The micro-price nudges the halfway price toward the side with less waiting, to guess where the price is going next.
+
+**What it means here:** Compare your \(q\) with the micro-price, not the mid or the last trade.
 
 ---
 

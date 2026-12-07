@@ -17,7 +17,7 @@ Notes, maths and experiments on **short-horizon binary markets** such as "Will B
 
 1. [The plan](plan.md): hour-by-hour, with a go / no-go test at the end
 2. [Lessons 1-3](learn/01-price-and-ev.md): the maths in the order it is needed
-3. [Lessons 6-8](learn/06-black-scholes-binary.md): deeper maths (Black-Scholes, Greeks, Kelly growth and scoring)
+3. [Lessons 6-9](learn/06-black-scholes-binary.md): deeper maths (Black-Scholes, Greeks, Kelly growth and scoring, order books)
 4. [Key papers](papers.md): the main research, explained simply
 5. [Journal](journal/log.md): what I have learned and decided, newest first
 
