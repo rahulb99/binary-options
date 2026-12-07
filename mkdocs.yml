@@ -1,6 +1,6 @@
 site_name: Binary Options Research
 site_description: Education, research and learnings on short-horizon binary (prediction) markets
-# repo_url: https://github.com/<owner>/binary-options   # uncomment after publishing
+repo_url: https://github.com/rahulb99/binary-options
 
 theme:
   name: material
