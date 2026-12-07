@@ -1,0 +1,41 @@
+site_name: Binary Options Research
+site_description: Education, research and learnings on short-horizon binary (prediction) markets
+# repo_url: https://github.com/<owner>/binary-options   # uncomment after publishing
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+
+nav:
+  - Home: index.md
+  - Plan (10-12 hours): plan.md
+  - Learn the maths:
+      - 1. Price and expected value: learn/01-price-and-ev.md
+      - 2. Where q comes from: learn/02-probability-model.md
+      - 3. Sizing (Kelly): learn/03-sizing.md
+      - 4. Calibration: learn/04-calibration.md
+      - 5. Stat arb ideas: learn/05-stat-arb.md
+  - Markets:
+      - Mechanics, data, paper trading: markets/mechanics.md
+  - Journal:
+      - Learnings log: journal/log.md
+      - Paper-trading protocol: journal/paper-trading.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

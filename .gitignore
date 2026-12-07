@@ -1,0 +1,11 @@
+site/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+# Data stays out of git (large / licensed). See data/README.md
+data/*
+!data/README.md
